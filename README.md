@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/khaelzk/khaelzk/main/profile/streak.svg" height="150" alt="streak graph"  />
     <img src="https://raw.githubusercontent.com/khaelzk/khaelzk/main/profile/stats.svg" height="150" alt="stats graph"  />
       <img src="https://raw.githubusercontent.com/khaelzk/khaelzk/main/profile/top-langs.svg" height="150" alt="languages graph"  />
-        <img src="https://github-readme-activity-graph.vercel.app/graph?username=khaelzk&theme=one-dark&bg_color=g&area=true&hide_border=true&hide_title=false&custom_title=XD" height="300" width="100%" alt="activity-graph graph"  />
+        <img src="https://raw.githubusercontent.com/khaelzk/khaelzk/main/profile/activity.svg" height="300" width="100%" alt="activity-graph graph"  />
 </div>
 
 <img data-importer="image" align="right" height="158" src="https://raw.githubusercontent.com/khaelzk/khaelzk/main/assets/profile.gif"  />
