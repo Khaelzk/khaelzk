@@ -1,0 +1,44 @@
+name: Update activity graph
+
+on:
+  schedule:
+    - cron: "30 6 * * *" # roda todo dia às 06:30 UTC (03:30 no horário de Brasília)
+  workflow_dispatch: {} # permite rodar manualmente pela aba Actions
+  push:
+    branches:
+      - main
+    paths:
+      - .github/scripts/activity-graph.mjs
+      - .github/workflows/activity-graph.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity-graph
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar activity.svg
+        run: node .github/scripts/activity-graph.mjs "$GITHUB_REPOSITORY_OWNER" profile/activity.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commitar gráfico
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/activity.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update activity graph"
+          # os outros workflows também dão push na main, então tenta de novo se perder a corrida
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
